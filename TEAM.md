@@ -12,8 +12,9 @@ Mỗi người một dòng. Giữ nguyên cột MSSV vì `labkit` đối chiếu
 | MSSV | Họ và tên | Mã vai | Phần việc |
 | --- | --- | --- | --- |
 | 202603319 | Phạm Vũ Tùng Dương (2A202603319) | P2 | CVAT, T1, điều phối T4, audit_log.csv, fix_log.csv |
+| 202603235 | Đào Duy Hiếu (2A202603235) | P1 | Kế hoạch, batch_checks.py, script_note.md, kiểm tra kết quả và tổng hợp |
 
-> Lưu ý: P1 (Đào Duy Hiếu) và P3 (Phạm Hoàng Minh) bổ sung dòng MSSV dạng số (theo quy tắc `[0-9]+` của `labkit/git_gate.py`) vào bảng trên trước mốc `lock-d25`.
+> Lưu ý: P3 (Phạm Hoàng Minh) bổ sung MSSV dạng số (theo quy tắc `[0-9]+` của `labkit/git_gate.py`) vào bảng trên trước mốc `lock-d25`.
 
 ## Chia vòng
 

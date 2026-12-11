@@ -16,9 +16,13 @@ Lượt chạy đầu trên dữ liệu có 516 cờ box và gắn `L-SIZE` cho 
 
 Không kết luận cả sáu lô đều lỗi kích thước từ kết quả này. Luật batch hiện yêu cầu box nằm trong khoảng Bảng 4.3 nguyên bản, trong khi E3 cho phép dung sai 15%; cần rà lại ngưỡng, chạy lại script và xác nhận các box trong CVAT. 516 cờ là cảnh báo của script, không phải số lượt mở box.
 
-- `lo4` Car có trung vị kích thước 3.54 × 1.49 × 1.27 m và tỷ lệ trong Bảng 4.3 là 0/135; cần ưu tiên kiểm tra giả thuyết kích thước.
-- `lo5` Pedestrian có trung vị chiều dài 0.98 m, vượt biên trên 0.9 m; kiểm tra đây có phải sai lệch lặp lại hay đặc điểm box đơn lẻ.
-- Các cờ `L-Z`/`L-XY` nêu trên cũng cần xem bằng chứng theo class và xác nhận box trước khi kết luận.
+Đối chiếu với `audit_log.csv` và `fix_log.csv` sau khi mở box:
+
+- **`L-SIZE` đúng ở lo4 (`Car`)**: 0/135 Car đạt Bảng 4.3, có 49 cờ E3; scale `1.1765` đưa trung vị từ 3.54 × 1.49 × 1.27 m lên 4.16 × 1.75 × 1.50 m và E3 giảm 49 → 2.
+- **`L-SIZE` nhầm ở lo2 và lo5**: box kiểm tra đại diện hợp lệ; lo5 chỉ có lỗi kích thước Pedestrian lẻ, không phải lỗi cả lô. Các cờ L-SIZE còn lại cũng không phải chẩn đoán cuối cùng sau kiểm tra.
+- **`L-XY` nhầm ở lo2**: box kiểm tra khớp cụm xe; lệch centroid do mật độ/quét LiDAR, không phải dịch đồng bộ cả lô.
+- **Script bỏ sót `L-YAW` ở lo3**: kiểm tra xác nhận 9/13 cặp Cyclist song song với Car lệch trên 135° (69,2%); luật script chỉ thấy 7/17 = 0,412, thấp hơn ngưỡng 0,5 nên không gắn cờ. Sau xoay Cyclist, tỷ lệ kiểm tra giảm còn 4/13 = 30,8%.
+- Các chẩn đoán đã xác nhận khác: `L-XY` lo1 và `L-Z` lo6; chúng được sửa và xác minh theo `fix_log.csv`.
 
 ## 3. Cảnh báo nhầm cần kiểm tra bằng CVAT
 
@@ -27,7 +31,7 @@ Không kết luận cả sáu lô đều lỗi kích thước từ kết quả n
 - `E6` không phân biệt hoàn hảo box ma với vật bị che hoặc vật ở xa ít điểm.
 - `L-YAW` chỉ là tín hiệu hình học; phải xem góc nhìn bên/camera trước khi kết luận lỗi cả lô.
 
-Sau khi chạy trên dữ liệu thật, bổ sung lô, class, frame và số liệu của từng cảnh báo nhầm vào mục này.
+Các kết quả trên là đối chiếu sau review; dùng audit log và QC cuối để hoàn tất đánh giá false positive/false negative.
 
 ## 4. Những thứ script có thể bỏ sót
 
