@@ -1,4 +1,4 @@
-# Ghi chú script · Nhóm `<điền mã nhóm>`
+# Ghi chú script · Nhóm 03235
 
 ## 1. Quy tắc script bắt được
 
@@ -10,7 +10,17 @@
 - `batch_rule_xy`: cảnh báo `L-XY` khi trung vị độ lệch tâm box–tâm điểm LiDAR lớn hơn `0,30 m`, với tối thiểu 5 box đủ điểm.
 - `batch_rule_yaw`: cảnh báo `L-YAW` khi có ít nhất 3 cặp Cyclist–Car gần nhau và ít nhất 50% Cyclist lệch yaw trên 135 độ so với Car gần nhất.
 
-## 2. Cảnh báo nhầm cần kiểm tra bằng CVAT
+## 2. Kết quả lượt chạy đầu và cảnh báo cần kiểm tra
+
+Lượt chạy đầu trên dữ liệu có 516 cờ box và gắn `L-SIZE` cho cả sáu lô. Báo cáo JSON còn ghi các cờ bổ sung: `L-Z` ở lo1, lo3, lo4, lo6; `L-XY` ở lo1, lo2, lo6. Cờ `L-SIZE` đang được chọn làm loại chính nên phần evidence của các loại bổ sung chưa được giữ đầy đủ.
+
+Không kết luận cả sáu lô đều lỗi kích thước từ kết quả này. Luật batch hiện yêu cầu box nằm trong khoảng Bảng 4.3 nguyên bản, trong khi E3 cho phép dung sai 15%; cần rà lại ngưỡng, chạy lại script và xác nhận các box trong CVAT. 516 cờ là cảnh báo của script, không phải số lượt mở box.
+
+- `lo4` Car có trung vị kích thước 3.54 × 1.49 × 1.27 m và tỷ lệ trong Bảng 4.3 là 0/135; cần ưu tiên kiểm tra giả thuyết kích thước.
+- `lo5` Pedestrian có trung vị chiều dài 0.98 m, vượt biên trên 0.9 m; kiểm tra đây có phải sai lệch lặp lại hay đặc điểm box đơn lẻ.
+- Các cờ `L-Z`/`L-XY` nêu trên cũng cần xem bằng chứng theo class và xác nhận box trước khi kết luận.
+
+## 3. Cảnh báo nhầm cần kiểm tra bằng CVAT
 
 - `E2` có thể cảnh báo nhầm khi vòng ground quanh box quá thưa, địa hình không phẳng hoặc box bị che.
 - `E3` có thể cảnh báo nhầm với Truck/Bus có kích thước hợp lệ nhưng nằm gần biên khoảng tham chiếu.
@@ -19,7 +29,7 @@
 
 Sau khi chạy trên dữ liệu thật, bổ sung lô, class, frame và số liệu của từng cảnh báo nhầm vào mục này.
 
-## 3. Những thứ script có thể bỏ sót
+## 4. Những thứ script có thể bỏ sót
 
 - Lỗi class, box thiếu và box ma cần được phát hiện bằng đối chiếu CVAT/QC, không chỉ bằng các trung vị.
 - Lỗi chỉ xuất hiện ở một hoặc vài box có thể không vượt ngưỡng batch.

@@ -1,4 +1,4 @@
-# Kế hoạch kiểm định · Nhóm `<điền mã nhóm>`
+# Kế hoạch kiểm định · Nhóm 03235
 
 ## 1. Giả thuyết
 
@@ -6,6 +6,8 @@
 - **H2 · L-SIZE:** Một số lô có kích thước box lệch có hệ thống. Bác bỏ nếu ít nhất 80% box của mỗi class đủ mẫu nằm trong Bảng 4.3 và trung vị không tạo cảnh báo.
 - **H3 · L-XY:** Một số lô có tâm box lệch so với tâm điểm LiDAR bên trong box. Bác bỏ nếu trung vị độ lệch ngang không quá `0,30 m` hoặc có dưới 5 box đủ điểm để tính.
 - **H4 · L-YAW:** Một số lô có Cyclist quay ngược so với Car gần nhất. Đây chỉ là tín hiệu; cần mở box và xem camera để xác nhận. Bác bỏ nếu có dưới 3 cặp Cyclist–Car hoặc tỷ lệ flip dưới 50%.
+
+**Lưu ý hiệu chỉnh sau lượt chạy đầu:** `batch_rule_size` hiện dùng khoảng Bảng 4.3 nguyên bản, còn E3 cho phép dung sai 15%. Vì lượt chạy đầu gắn `L-SIZE` cho cả sáu lô, coi cờ này là tín hiệu sơ bộ; chưa dùng để kết luận lô cho tới khi đối chiếu ngưỡng và xác nhận box trong CVAT.
 
 ## 2. Chỉ số sẽ tính
 
