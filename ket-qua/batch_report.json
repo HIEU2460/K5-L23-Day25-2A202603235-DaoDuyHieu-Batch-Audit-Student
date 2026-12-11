@@ -1,0 +1,200 @@
+[
+  {
+    "lot": "lo1",
+    "flag": true,
+    "type": "L-SIZE",
+    "evidence": {
+      "size_car": {
+        "l": 4.038,
+        "w": 1.728,
+        "h": 1.488
+      },
+      "size_inside_rate_car": 0.574,
+      "size_n_car": 141,
+      "size_cyclist": {
+        "l": 1.89,
+        "w": 0.695,
+        "h": 1.753
+      },
+      "size_inside_rate_cyclist": 0.928,
+      "size_n_cyclist": 69,
+      "size_pedestrian": {
+        "l": 0.879,
+        "w": 0.815,
+        "h": 1.724
+      },
+      "size_inside_rate_pedestrian": 0.667,
+      "size_n_pedestrian": 9,
+      "additional_batch_flags": [
+        "L-XY",
+        "L-Z"
+      ]
+    },
+    "rule": "batch_rule_size"
+  },
+  {
+    "lot": "lo2",
+    "flag": true,
+    "type": "L-SIZE",
+    "evidence": {
+      "size_car": {
+        "l": 4.386,
+        "w": 1.827,
+        "h": 1.559
+      },
+      "size_inside_rate_car": 0.508,
+      "size_n_car": 61,
+      "size_truck": {
+        "l": 4.811,
+        "w": 1.929,
+        "h": 1.957
+      },
+      "size_inside_rate_truck": 1.0,
+      "size_n_truck": 8,
+      "size_cyclist": {
+        "l": 1.947,
+        "w": 0.783,
+        "h": 1.476
+      },
+      "size_inside_rate_cyclist": 0.533,
+      "size_n_cyclist": 30,
+      "size_pedestrian": {
+        "l": 0.72,
+        "w": 0.703,
+        "h": 1.665
+      },
+      "size_inside_rate_pedestrian": 1.0,
+      "size_n_pedestrian": 13,
+      "additional_batch_flags": [
+        "L-XY"
+      ]
+    },
+    "rule": "batch_rule_size"
+  },
+  {
+    "lot": "lo3",
+    "flag": true,
+    "type": "L-SIZE",
+    "evidence": {
+      "size_car": {
+        "l": 4.019,
+        "w": 1.737,
+        "h": 1.495
+      },
+      "size_inside_rate_car": 0.609,
+      "size_n_car": 138,
+      "size_cyclist": {
+        "l": 1.888,
+        "w": 0.71,
+        "h": 1.741
+      },
+      "size_inside_rate_cyclist": 0.974,
+      "size_n_cyclist": 38,
+      "size_pedestrian": {
+        "l": 0.879,
+        "w": 0.78,
+        "h": 1.783
+      },
+      "size_inside_rate_pedestrian": 0.714,
+      "size_n_pedestrian": 7,
+      "additional_batch_flags": [
+        "L-Z"
+      ]
+    },
+    "rule": "batch_rule_size"
+  },
+  {
+    "lot": "lo4",
+    "flag": true,
+    "type": "L-SIZE",
+    "evidence": {
+      "size_car": {
+        "l": 3.54,
+        "w": 1.486,
+        "h": 1.274
+      },
+      "size_inside_rate_car": 0.0,
+      "size_n_car": 135,
+      "size_cyclist": {
+        "l": 1.901,
+        "w": 0.684,
+        "h": 1.769
+      },
+      "size_inside_rate_cyclist": 0.967,
+      "size_n_cyclist": 30,
+      "size_pedestrian": {
+        "l": 0.841,
+        "w": 0.757,
+        "h": 1.743
+      },
+      "size_inside_rate_pedestrian": 0.6,
+      "size_n_pedestrian": 5,
+      "additional_batch_flags": [
+        "L-Z"
+      ]
+    },
+    "rule": "batch_rule_size"
+  },
+  {
+    "lot": "lo5",
+    "flag": true,
+    "type": "L-SIZE",
+    "evidence": {
+      "size_car": {
+        "l": 4.116,
+        "w": 1.741,
+        "h": 1.504
+      },
+      "size_inside_rate_car": 0.691,
+      "size_n_car": 123,
+      "size_cyclist": {
+        "l": 1.886,
+        "w": 0.698,
+        "h": 1.761
+      },
+      "size_inside_rate_cyclist": 0.939,
+      "size_n_cyclist": 49,
+      "size_pedestrian": {
+        "l": 0.982,
+        "w": 0.717,
+        "h": 1.758
+      },
+      "size_inside_rate_pedestrian": 0.2,
+      "size_n_pedestrian": 10
+    },
+    "rule": "batch_rule_size"
+  },
+  {
+    "lot": "lo6",
+    "flag": true,
+    "type": "L-SIZE",
+    "evidence": {
+      "size_car": {
+        "l": 3.992,
+        "w": 1.721,
+        "h": 1.496
+      },
+      "size_inside_rate_car": 0.531,
+      "size_n_car": 128,
+      "size_cyclist": {
+        "l": 1.865,
+        "w": 0.665,
+        "h": 1.749
+      },
+      "size_inside_rate_cyclist": 0.966,
+      "size_n_cyclist": 59,
+      "size_pedestrian": {
+        "l": 0.953,
+        "w": 0.772,
+        "h": 1.708
+      },
+      "size_inside_rate_pedestrian": 0.4,
+      "size_n_pedestrian": 5,
+      "additional_batch_flags": [
+        "L-XY",
+        "L-Z"
+      ]
+    },
+    "rule": "batch_rule_size"
+  }
+]

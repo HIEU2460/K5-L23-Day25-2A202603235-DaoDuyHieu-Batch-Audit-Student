@@ -11,7 +11,9 @@ Mỗi người một dòng. Giữ nguyên cột MSSV vì `labkit` đối chiếu
 
 | MSSV | Họ và tên | Mã vai | Phần việc |
 | --- | --- | --- | --- |
-| | | | |
+| 202603319 | Phạm Vũ Tùng Dương (2A202603319) | P2 | CVAT, T1, điều phối T4, audit_log.csv, fix_log.csv |
+
+> Lưu ý: P1 (Đào Duy Hiếu) và P3 (Phạm Hoàng Minh) bổ sung dòng MSSV dạng số (theo quy tắc `[0-9]+` của `labkit/git_gate.py`) vào bảng trên trước mốc `lock-d25`.
 
 ## Chia vòng
 
@@ -43,7 +45,7 @@ Mỗi người một dòng. Giữ nguyên cột MSSV vì `labkit` đối chiếu
 | --- | --- |
 | Phụ trách hướng dẫn: kế hoạch, mã lỗi, luật quyết định, nguyên nhân gốc | |
 | Phụ trách script: `batch_checks.py`, `fix_lot.py` | |
-| Phụ trách nhật ký: nhật ký mở box và sửa, ngân sách, báo cáo lỗi model, phiếu lỗi | |
+| Phụ trách nhật ký: nhật ký mở box và sửa, ngân sách, báo cáo lỗi model, phiếu lỗi | Phạm Vũ Tùng Dương (P2 — nhật ký mở box/sửa, ngân sách); Phạm Hoàng Minh (P3 — báo cáo lỗi model, phiếu lỗi) |
 | Phụ trách QC: QC ≥ 60 box, `qc.csv`, `decision.md` | |
 | Thành viên thứ 5: nhắc giờ, đổi vòng, tên tệp, slide | |
 
