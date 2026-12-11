@@ -37,6 +37,7 @@ SIZES = {
 # Median box base (z - h/2) per class over the VF reference labels, in metres
 REF_BASE = {"Car": -1.74, "Truck": -1.65, "Bus": -1.73, "Cyclist": -1.56, "Pedestrian": -1.46}
 LOT_TYPES = ("L-YAW", "L-SIZE", "L-Z", "L-XY", "L-OTHER", "L-NONE")
+LOT_PRIORITY = {"L-YAW": 4, "L-SIZE": 3, "L-Z": 2, "L-XY": 1, "L-OTHER": 0}
 MAX_RANGE = 50.0
 
 
@@ -124,7 +125,82 @@ def batch_rule_base(lot, ctx):
     return {"flag": flag, "type": "L-Z" if flag else "L-NONE", "evidence": evidence}
 
 
-# Add batch_rule_* for the other lot-level types you planned (L-YAW, L-SIZE, L-XY, ...).
+def _groups(lot):
+    """Return class groups large enough for a lot-level median to be useful."""
+    return {cls: [box for box in lot if box["label"] == cls]
+            for cls in SIZES}
+
+
+def _yaw_error(a, b):
+    """Smallest absolute yaw difference in radians."""
+    return abs((a - b + math.pi) % math.tau - math.pi)
+
+
+def batch_rule_size(lot, ctx):
+    """Flag a class whose dimensions repeatedly fall outside Table 4.3.
+
+    A single unusual object is handled by the box-level E3 rule.  This rule only
+    reports a lot-level size problem when a class has at least five boxes and
+    fewer than 80% of those boxes are inside the reference table.
+    """
+    evidence, flag = {}, False
+    for cls, group in _groups(lot).items():
+        if len(group) < 5:
+            continue
+        inside = [all(low <= box[key] <= high
+                      for key, (low, high) in zip("lwh", SIZES[cls]))
+                  for box in group]
+        rate = sum(inside) / len(inside)
+        medians = {key: round(statistics.median(box[key] for box in group), 3)
+                   for key in "lwh"}
+        evidence[f"size_{cls.lower()}"] = medians
+        evidence[f"size_inside_rate_{cls.lower()}"] = round(rate, 3)
+        evidence[f"size_n_{cls.lower()}"] = len(group)
+        if rate < 0.8:
+            flag = True
+    return {"flag": flag, "type": "L-SIZE" if flag else "L-NONE", "evidence": evidence}
+
+
+def batch_rule_xy(lot, ctx):
+    """Flag a repeated horizontal offset between boxes and points inside them."""
+    evidence, flag = {}, False
+    for cls, group in _groups(lot).items():
+        offsets = []
+        for box in group:
+            points = ctx.points_in(box)
+            if len(points) >= 5:
+                offsets.append((float(np.mean(points[:, 0]) - box["x"]),
+                                float(np.mean(points[:, 1]) - box["y"])))
+        if len(offsets) < 5:
+            continue
+        med_dx = statistics.median(offset[0] for offset in offsets)
+        med_dy = statistics.median(offset[1] for offset in offsets)
+        distance = math.hypot(med_dx, med_dy)
+        evidence[f"point_offset_{cls.lower()}"] = {
+            "dx": round(med_dx, 3), "dy": round(med_dy, 3),
+            "distance": round(distance, 3), "n": len(offsets),
+        }
+        if distance > 0.3:
+            flag = True
+    return {"flag": flag, "type": "L-XY" if flag else "L-NONE", "evidence": evidence}
+
+
+def batch_rule_yaw(lot, ctx):
+    """Flag a repeated Cyclist heading flip relative to a nearby Car."""
+    comparisons = []
+    for cyclist in (box for box in lot if box["label"] == "Cyclist"):
+        cars = [box for box in ctx.neighbors(cyclist, 8.0) if box["label"] == "Car"]
+        if not cars:
+            continue
+        nearest = min(cars, key=lambda box: math.hypot(box["x"] - cyclist["x"],
+                                                       box["y"] - cyclist["y"]))
+        comparisons.append(_yaw_error(cyclist["yaw"], nearest["yaw"]))
+    flipped = sum(error > math.radians(135) for error in comparisons)
+    rate = flipped / len(comparisons) if comparisons else 0.0
+    evidence = {"cyclist_car_pairs": len(comparisons), "heading_flips": flipped,
+                "heading_flip_rate": round(rate, 3)}
+    flag = len(comparisons) >= 3 and rate >= 0.5
+    return {"flag": flag, "type": "L-YAW" if flag else "L-NONE", "evidence": evidence}
 
 
 def read_lot(path):
@@ -192,7 +268,18 @@ def run(lots):
             if result.get("flag"):
                 entries.append({"lot": name, "flag": True, "type": result["type"],
                                 "evidence": result.get("evidence", {}), "rule": rule_name})
-        report.extend(entries or [{"lot": name, "flag": False, "type": "L-NONE", "evidence": {}}])
+        if entries:
+            # Keep one actionable record per lot while retaining all triggered
+            # types in evidence for diagnosis and review.
+            chosen = max(entries, key=lambda entry: LOT_PRIORITY.get(entry["type"], -1))
+            evidence = dict(chosen["evidence"])
+            other_types = sorted({entry["type"] for entry in entries if entry is not chosen})
+            if other_types:
+                evidence["additional_batch_flags"] = other_types
+            report.append({"lot": name, "flag": True, "type": chosen["type"],
+                           "evidence": evidence, "rule": chosen["rule"]})
+        else:
+            report.append({"lot": name, "flag": False, "type": "L-NONE", "evidence": {}})
         table.extend(class_table(name, boxes))
     return report, flags, table
 
