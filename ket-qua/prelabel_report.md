@@ -1,4 +1,4 @@
-# Pre-label có tiết kiệm công không · Nhóm `<điền mã nhóm>`
+# Pre-label có tiết kiệm công không · Nhóm 03235
 
 Frame Day 24 đã đo: `s01f24` · bản CSV sau khi sửa: `local/t1_final.csv` · lệnh: `python scripts/prelabel.py cost local/t1_pre.csv local/t1_final.csv --frame s01f24`
 
