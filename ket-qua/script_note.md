@@ -19,7 +19,7 @@ Không kết luận cả sáu lô đều lỗi kích thước từ kết quả n
 Đối chiếu với `audit_log.csv` và `fix_log.csv` sau khi mở box:
 
 - **`L-SIZE` đúng ở lo4 (`Car`)**: 0/135 Car đạt Bảng 4.3, có 49 cờ E3; scale `1.1765` đưa trung vị từ 3.54 × 1.49 × 1.27 m lên 4.16 × 1.75 × 1.50 m và E3 giảm 49 → 2.
-- **`L-SIZE` nhầm ở lo2 và lo5**: box kiểm tra đại diện hợp lệ; lo5 chỉ có lỗi kích thước Pedestrian lẻ, không phải lỗi cả lô. Các cờ L-SIZE còn lại cũng không phải chẩn đoán cuối cùng sau kiểm tra.
+- **`L-SIZE` ở lo2/lo5 cần đánh giá lại theo class**: audit ban đầu mở một số box hợp lệ nên tạm xem cảnh báo là nhầm/lỗi lẻ. Đối chiếu file cuối cho thấy lo2 chỉ có `16/30` Cyclist trong khoảng kích thước; lo5 có `2/10` Pedestrian trong khoảng và median chiều dài `0.982 m`. Mẫu QC chỉ có 2 Cyclist ở lo2 và không có Pedestrian ở lo5, nên chưa phủ định được các sai lệch theo class. P3 giữ Rework cho hai lô trong `decision.md`; box audit đơn lẻ không đại diện cho toàn class.
 - **`L-XY` nhầm ở lo2**: box kiểm tra khớp cụm xe; lệch centroid do mật độ/quét LiDAR, không phải dịch đồng bộ cả lô.
 - **Script bỏ sót `L-YAW` ở lo3**: kiểm tra xác nhận 9/13 cặp Cyclist song song với Car lệch trên 135° (69,2%); luật script chỉ thấy 7/17 = 0,412, thấp hơn ngưỡng 0,5 nên không gắn cờ. Sau xoay Cyclist, tỷ lệ kiểm tra giảm còn 4/13 = 30,8%.
 - Các chẩn đoán đã xác nhận khác: `L-XY` lo1 và `L-Z` lo6; chúng được sửa và xác minh theo `fix_log.csv`.

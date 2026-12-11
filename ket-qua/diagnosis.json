@@ -1,0 +1,81 @@
+{
+  "group": "03235",
+  "lots": {
+    "lo1": {
+      "flag": true,
+      "type": "L-XY",
+      "scope": "ALL",
+      "fix": {
+        "dx": -0.4,
+        "dy": 0.4
+      },
+      "evidence": "Sau sửa E6 giảm 18→5; QC 4/11 E2. Batch sau sửa còn L-Z ở Cyclist (đáy trung vị -1.183 m so với mốc -1.56 m, n=69) và Pedestrian (-1.140 m so với -1.46 m, n=9).",
+      "verdict": "Rework",
+      "root_cause": "model",
+      "opened": 6,
+      "final_file": "lo1_fixed.json"
+    },
+    "lo2": {
+      "flag": true,
+      "type": "L-SIZE",
+      "scope": "Cyclist",
+      "fix": {},
+      "evidence": "QC 2/9 Cyclist được xem đều hợp lệ nhưng chưa đủ đại diện; batch sau sửa chỉ 16/30 Cyclist trong khoảng kích thước (0.533), thấp hơn rõ so với các lô khác (0.928–0.974). L-XY được audit xác minh là cờ nhầm.",
+      "verdict": "Rework",
+      "root_cause": "model",
+      "opened": 5,
+      "final_file": ""
+    },
+    "lo3": {
+      "flag": true,
+      "type": "L-YAW",
+      "scope": "Cyclist",
+      "fix": {
+        "dyaw": 3.1416
+      },
+      "evidence": "Tỷ lệ lật yaw giảm 7/17→3/17 sau sửa; QC 2/10 E2. Batch sau sửa còn L-Z ở Pedestrian, đáy trung vị -1.73 m so với mốc -1.46 m (n=7), nhưng QC không lấy được Pedestrian nên chưa đủ bằng chứng để Rework hoặc Release.",
+      "verdict": "Hold",
+      "root_cause": "model",
+      "opened": 6,
+      "final_file": "lo3_fixed.json"
+    },
+    "lo4": {
+      "flag": true,
+      "type": "L-SIZE",
+      "scope": "Car",
+      "fix": {
+        "scale_lwh": 1.1765,
+        "keep_base": true
+      },
+      "evidence": "Median Car cải thiện 3.54×1.49×1.27→4.16×1.75×1.50 m; tỷ lệ trong khoảng tăng 0/135→0.644. QC có 5/11 E2; batch sau sửa còn L-Z ở Cyclist, đáy trung vị lệch khoảng +0.42 m (n=30).",
+      "verdict": "Rework",
+      "root_cause": "model",
+      "opened": 6,
+      "final_file": "lo4_fixed.json"
+    },
+    "lo5": {
+      "flag": true,
+      "type": "L-SIZE",
+      "scope": "Pedestrian",
+      "fix": {},
+      "evidence": "QC không có Pedestrian. Batch sau sửa có trung vị dài 0.982 m, chỉ 2/10 Pedestrian trong khoảng kích thước; audit đã thấy một box dài 1.17 m. Sai lệch class này chưa được sửa.",
+      "verdict": "Rework",
+      "root_cause": "model",
+      "opened": 5,
+      "final_file": ""
+    },
+    "lo6": {
+      "flag": true,
+      "type": "L-Z",
+      "scope": "ALL",
+      "fix": {
+        "dz": -0.45
+      },
+      "evidence": "Trung vị đáy-ground cải thiện +0.535→+0.085 m nhưng fix log còn E2=73/192; QC xác nhận E2 trên 3/8 box và thêm một E1 nặng.",
+      "verdict": "Rework",
+      "root_cause": "model",
+      "opened": 6,
+      "final_file": "lo6_fixed.json"
+    }
+  }
+}
