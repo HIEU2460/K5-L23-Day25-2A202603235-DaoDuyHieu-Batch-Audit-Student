@@ -15,7 +15,7 @@ Thông tin nhóm:
 - Mã nhóm: `<điền mã nhóm>`
 - Level/lớp: `<điền level/lớp>`
 - MSSV Đào Duy Hiếu: `<điền MSSV>`
-- MSSV Phạm Vũ Tùng Dương: `<điền MSSV>`
+- MSSV Phạm Vũ Tùng Dương: `2A202603319`
 - MSSV Phạm Hoàng Minh: `<điền MSSV>`
 
 ## 2. Công việc trước giờ lab
